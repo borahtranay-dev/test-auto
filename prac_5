@@ -1,0 +1,38 @@
+
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+import time
+
+# Step 1: Launch browser
+driver = webdriver.Chrome()
+driver.maximize_window()
+
+# Step 2: Open eCommerce website (example)
+driver.get("https://www.amazon.in")
+
+# Step 3: Locate search box
+wait = WebDriverWait(driver, 10)
+search_box = wait.until(EC.presence_of_element_located((By.ID, "twotabsearchtextbox")))
+
+# Step 4: Enter article/product name
+search_box.send_keys("Laptop")
+
+# Step 5: Click search
+search_box.send_keys(Keys.RETURN)
+  
+# Step 6: Wait for results
+time.sleep(5)
+
+# Step 7: Validate search results
+results = driver.find_elements(By.CSS_SELECTOR, "div.s-main-slot div[data-component-type='s-search-result']")
+
+if len(results) > 0:
+    print("Search successful – Results are displayed")
+else:
+    print("Search failed – No results found")
+
+# Step 8: Close browser
+driver.quit()
